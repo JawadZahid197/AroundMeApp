@@ -21,6 +21,7 @@ export default function App() {
   // Local-only toggle for the static demo; replaced by Supabase queries later.
   const toggle = (id, key) => setPlaces(ps => ps.map(p => p.id !== id ? p :
     key === 'liked' ? { ...p, liked: !p.liked, likes: p.likes + (p.liked ? -1 : 1) } : { ...p, saved: !p.saved }));
+  const addPlace = p => setPlaces(ps => [p, ...ps]);
 
   const Tabs = () => (
     <Tab.Navigator screenOptions={({ route }) => ({
@@ -40,7 +41,7 @@ export default function App() {
       {!user ? <Auth onLogin={() => setUser(true)} /> : (
         <Stack.Navigator screenOptions={{ headerTintColor: C.ink, headerShadowVisible: false, headerStyle: { backgroundColor: C.bg }, headerTitleStyle: { fontWeight: '800' } }}>
           <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
-          <Stack.Screen name="AddPlace" component={AddPlace} options={{ title: 'Add a place' }} />
+          <Stack.Screen name="AddPlace" options={{ title: 'Add a place' }}>{p => <AddPlace {...p} onPost={addPlace} />}</Stack.Screen>
           <Stack.Screen name="Details" options={{ headerShown: false }}>{p => <Details {...p} places={places} toggle={toggle} />}</Stack.Screen>
         </Stack.Navigator>
       )}
